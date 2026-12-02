@@ -20,7 +20,7 @@ const inputStyle: React.CSSProperties = {
 const shiftColors: Record<string, { bg: string; color: string }> = {
   Morning:   { bg: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)" },
   Afternoon: { bg: "color-mix(in srgb, var(--info) 12%, transparent)",  color: "var(--info)" },
-  Evening:   { bg: "rgba(155,89,182,0.12)",  color: "#9b59b6" },
+  Evening:   { bg: "rgba(139,124,240,0.12)",  color: "#8b7cf0" },
   Night:     { bg: "color-mix(in srgb, var(--success) 12%, transparent)",  color: "var(--success)" },
 };
 

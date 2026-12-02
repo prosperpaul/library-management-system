@@ -24,7 +24,7 @@ export default function Toast({ message, type, onClose }: ToastProps) {
         top: "20px",
         right: "20px",
         zIndex: 9999,
-        background: isSuccess ? "#14271e" : "#271414",
+        background: `color-mix(in srgb, var(--${isSuccess ? "success" : "danger"}) 10%, var(--surface))`,
         border: `1px solid ${isSuccess ? "color-mix(in srgb, var(--success) 40%, transparent)" : "color-mix(in srgb, var(--danger) 40%, transparent)"}`,
         borderRadius: "12px",
         padding: "14px 18px",

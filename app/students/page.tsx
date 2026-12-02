@@ -7,7 +7,7 @@ import { useAuth } from "@/context/AuthContext";
 import Toast from "@/components/ui/Toast";
 
 const PAGE_SIZE = 12;
-const avatarColors = ["#5a8dee", "#c8a96e", "#4caf82", "#9b59b6", "#e67e22", "#e05555", "#1abc9c", "#e91e8c"];
+const avatarColors = ["#5eb8c9", "#7b93f5", "#3fb68b", "#4f8fc0", "#9a8cf0", "#2fa5a0", "#6a9bd8", "#58a6a6"];
 
 const inputStyle: React.CSSProperties = {
   width: "100%", background: "var(--surface2)",

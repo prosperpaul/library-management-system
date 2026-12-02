@@ -222,7 +222,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
           {/* Avatar */}
           <div style={{
             width: "34px", height: "34px", borderRadius: "50%",
-            background: "linear-gradient(135deg, var(--accent), #9b7a4a)",
+            background: "linear-gradient(135deg, var(--accent), var(--info))",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: "13px", fontWeight: 700, color: "var(--bg)", flexShrink: 0,
           }}>
