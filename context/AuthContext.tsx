@@ -15,8 +15,18 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   login: (email: string, password: string) => Promise<string | null>;
+  register: (name: string, email: string, password: string) => Promise<string | null>;
   logout: () => void;
   loading: boolean;
+}
+
+function isTokenExpired(token: string): boolean {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return typeof payload.exp === "number" && payload.exp * 1000 < Date.now();
+  } catch {
+    return true; // malformed token
+  }
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
@@ -30,18 +40,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const storedToken = localStorage.getItem("token");
     const storedUser = localStorage.getItem("user");
-    if (storedToken && storedUser) {
+    if (storedToken && isTokenExpired(storedToken)) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+    } else if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
     }
     setLoading(false);
   }, []);
 
-  const login = async (email: string, password: string): Promise<string | null> => {
+  // Calls an auth endpoint and, on success, stores the session.
+  // Returns null on success or an error message to show the user.
+  const authenticate = async (
+    endpoint: string, body: Record<string, unknown>, fallback: string,
+  ): Promise<string | null> => {
     try {
-      const data = await api.post("/auth/login", { email, password }, false);
+      const data = await api.post(endpoint, body, false);
       if (data.token) {
-        const user = {
+        const user: User = {
           id: data._id,
           name: data.name,
           email: data.email,
@@ -53,14 +70,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(user);
         return null;
       }
-      return data.message || "Invalid credentials";
+      return data.message || fallback;
     } catch (e: any) {
       if (e instanceof TypeError) {
         return "Could not connect to server";
       }
-      return e.message || "Login failed";
+      return e.message || fallback;
     }
   };
+
+  const login = (email: string, password: string) =>
+    authenticate("/auth/login", { email, password }, "Invalid credentials");
+
+  const register = (name: string, email: string, password: string) =>
+    authenticate("/auth/register", { name, email, password }, "Registration failed. Try again.");
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -71,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, token, login, register, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

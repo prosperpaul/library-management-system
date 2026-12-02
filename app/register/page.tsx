@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { api } from "@/lib/api";
+import { useAuth } from "@/context/AuthContext";
 
 interface PasswordStrength {
   hasLength: boolean;
@@ -25,7 +25,7 @@ function checkPassword(password: string): PasswordStrength {
 
 function StrengthRule({ passed, label }: { passed: boolean; label: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "7px", fontSize: "11.5px", color: passed ? "#4caf82" : "var(--text-dim)", transition: "color 0.2s" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: "7px", fontSize: "11.5px", color: passed ? "var(--success)" : "var(--text-dim)", transition: "color 0.2s" }}>
       <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
         {passed
           ? <polyline points="20 6 9 17 4 12"/>
@@ -65,6 +65,7 @@ const labelStyle: React.CSSProperties = {
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { register } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -85,22 +86,10 @@ export default function RegisterPage() {
     if (!passwordsMatch) { setError("Passwords do not match."); return; }
 
     setLoading(true);
-    try {
-      const data = await api.post("/auth/register", {
-        name: form.name, email: form.email, password: form.password,
-      }, false);
-
-      if (data.token) {
-        localStorage.setItem("token", data.token);
-        router.push("/");
-      } else {
-        setError(data.message || "Registration failed. Try again.");
-      }
-    } catch {
-      setError("Could not connect to server.");
-    } finally {
-      setLoading(false);
-    }
+    const err = await register(form.name.trim(), form.email.trim(), form.password);
+    setLoading(false);
+    if (err) { setError(err); return; }
+    router.push("/");
   };
 
   return (
@@ -118,17 +107,17 @@ export default function RegisterPage() {
       }}>
 
         <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "14px", background: "rgba(200,169,110,0.12)", border: "1px solid rgba(200,169,110,0.2)", marginBottom: "16px" }}>
-            <svg width="22" height="22" fill="none" stroke="#c8a96e" strokeWidth="1.8" viewBox="0 0 24 24">
+          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "14px", background: "color-mix(in srgb, var(--accent) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)", marginBottom: "16px" }}>
+            <svg width="22" height="22" fill="none" stroke="var(--accent)" strokeWidth="1.8" viewBox="0 0 24 24">
               <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
             </svg>
           </div>
-          <div style={{ fontFamily: "serif", fontSize: "26px", color: "#c8a96e", letterSpacing: "0.5px" }}>LibraryOS</div>
+          <div style={{ fontFamily: "serif", fontSize: "26px", color: "var(--accent)", letterSpacing: "0.5px" }}>LibraryOS</div>
           <div style={{ fontSize: "13px", color: "var(--text-dim)", marginTop: "4px" }}>Create your account</div>
         </div>
 
         {error && (
-          <div className="anim-slide-down" style={{ background: "rgba(224,85,85,0.1)", border: "1px solid rgba(224,85,85,0.25)", borderRadius: "8px", padding: "10px 14px", marginBottom: "18px", color: "#f07070", fontSize: "13px" }}>
+          <div className="anim-slide-down" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: "8px", padding: "10px 14px", marginBottom: "18px", color: "var(--danger)", fontSize: "13px" }}>
             {error}
           </div>
         )}
@@ -189,7 +178,7 @@ export default function RegisterPage() {
                 ...inputStyle,
                 paddingRight: "46px",
                 borderColor: form.confirmPassword
-                  ? passwordsMatch ? "rgba(76,175,130,0.45)" : "rgba(224,85,85,0.45)"
+                  ? passwordsMatch ? "color-mix(in srgb, var(--success) 45%, transparent)" : "color-mix(in srgb, var(--danger) 45%, transparent)"
                   : "var(--border)",
               }}
             />
@@ -201,7 +190,7 @@ export default function RegisterPage() {
             </button>
           </div>
           {form.confirmPassword.length > 0 && (
-            <div style={{ marginTop: "6px", fontSize: "12px", color: passwordsMatch ? "#4caf82" : "#e05555", display: "flex", alignItems: "center", gap: "5px" }}>
+            <div style={{ marginTop: "6px", fontSize: "12px", color: passwordsMatch ? "var(--success)" : "var(--danger)", display: "flex", alignItems: "center", gap: "5px" }}>
               <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 {passwordsMatch ? <polyline points="20 6 9 17 4 12"/> : <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>}
               </svg>
@@ -215,7 +204,7 @@ export default function RegisterPage() {
           className="btn-primary"
           style={{
             width: "100%", padding: "12px",
-            background: canSubmit ? "#c8a96e" : "var(--surface3)",
+            background: canSubmit ? "var(--accent)" : "var(--surface3)",
             color: canSubmit ? "var(--bg)" : "var(--text-dim)",
             border: "none", borderRadius: "10px", fontSize: "15px",
             fontWeight: 700, cursor: canSubmit ? "pointer" : "not-allowed",
@@ -228,7 +217,7 @@ export default function RegisterPage() {
 
         <p style={{ textAlign: "center", fontSize: "13px", color: "var(--text-dim)", marginTop: "22px" }}>
           Already have an account?{" "}
-          <Link href="/login" style={{ color: "#c8a96e", textDecoration: "none", fontWeight: 500 }}>Sign in</Link>
+          <Link href="/login" style={{ color: "var(--accent)", textDecoration: "none", fontWeight: 500 }}>Sign in</Link>
         </p>
       </div>
     </main>

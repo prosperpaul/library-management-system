@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Topbar from "@/components/layout/Topbar";
 import { api } from "@/lib/api";
+import { isBorrowed, authorNames } from "@/lib/books";
 import Toast from "@/components/ui/Toast";
 
 type StatIcon = "book" | "group" | "swap" | "alert" | "check";
@@ -65,27 +66,27 @@ function MobileStatRow({ label, value, icon, tone = "default", loading }: {
   }
   return (
     <div className="stat-card" style={{
-      background: isDanger ? "linear-gradient(100deg, var(--surface), rgba(224,85,85,0.06))" : "var(--surface)",
-      border: `1px solid ${isDanger ? "rgba(224,85,85,0.18)" : "var(--border)"}`,
+      background: isDanger ? "linear-gradient(100deg, var(--surface), color-mix(in srgb, var(--danger) 6%, transparent))" : "var(--surface)",
+      border: `1px solid ${isDanger ? "color-mix(in srgb, var(--danger) 18%, transparent)" : "var(--border)"}`,
       borderRadius: "14px", padding: "18px 20px",
       display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px",
     }}>
       <div style={{ minWidth: 0 }}>
         <div style={{
           fontSize: "10px", letterSpacing: "1.2px", fontWeight: 600,
-          color: isDanger ? "rgba(224,85,85,0.8)" : "var(--text-dim)",
+          color: isDanger ? "color-mix(in srgb, var(--danger) 80%, transparent)" : "var(--text-dim)",
           textTransform: "uppercase", marginBottom: "6px",
         }}>{label}</div>
         <div style={{
           fontFamily: "serif", fontSize: "26px", lineHeight: 1,
-          color: isDanger ? "#e05555" : "var(--text)",
+          color: isDanger ? "var(--danger)" : "var(--text)",
         }}>{value}</div>
       </div>
       <div style={{
         width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0,
         display: "flex", alignItems: "center", justifyContent: "center",
-        background: isDanger ? "rgba(224,85,85,0.12)" : "rgba(200,169,110,0.1)",
-        color: isDanger ? "#e05555" : "#c8a96e",
+        background: isDanger ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "color-mix(in srgb, var(--accent) 10%, transparent)",
+        color: isDanger ? "var(--danger)" : "var(--accent)",
       }}>
         {iconSvg(icon)}
       </div>
@@ -111,6 +112,7 @@ function TableSkeleton({ cols }: { cols: number }) {
 
 export default function DashboardPage() {
   const [books, setBooks] = useState<any[]>([]);
+  const [totalBooks, setTotalBooks] = useState(0);
   const [students, setStudents] = useState<any[]>([]);
   const [overdue, setOverdue] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -126,11 +128,14 @@ export default function DashboardPage() {
 
   useEffect(() => {
     Promise.all([
-      api.get("/books?limit=5"),
+      api.get("/books?limit=1000"),
       api.get("/students"),
       api.get("/books/overdue"),
     ]).then(([booksData, studentsData, overdueData]) => {
-      setBooks(booksData.books || booksData || []);
+      const allBooks: any[] = booksData.books || booksData || [];
+      allBooks.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      setBooks(allBooks);
+      setTotalBooks(booksData.total ?? allBooks.length);
       setStudents(studentsData.students || studentsData || []);
       setOverdue(overdueData || []);
     }).catch((e) => {
@@ -138,7 +143,7 @@ export default function DashboardPage() {
     }).finally(() => setLoading(false));
   }, []);
 
-  const availableCount = books.filter((b: any) => !b.isBorrowed).length;
+  const availableCount = books.filter((b: any) => !isBorrowed(b)).length;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
@@ -150,7 +155,7 @@ export default function DashboardPage() {
         {/* Mobile greeting */}
         {isMobile && (
           <div style={{ marginBottom: "20px" }}>
-            <div style={{ fontSize: "11px", color: "#c8a96e", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600, marginBottom: "6px" }}>
+            <div style={{ fontSize: "11px", color: "var(--accent)", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600, marginBottom: "6px" }}>
               Dashboard
             </div>
             <div style={{ fontFamily: "serif", fontSize: "28px", color: "var(--text)", lineHeight: 1.2 }}>
@@ -162,17 +167,17 @@ export default function DashboardPage() {
         {/* Stats */}
         {isMobile ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "28px" }}>
-            <MobileStatRow loading={loading} label="Total Books"    value={books.length}     icon="book" />
+            <MobileStatRow loading={loading} label="Total Books"    value={totalBooks}     icon="book" />
             <MobileStatRow loading={loading} label="Students"       value={students.length}  icon="group" />
             <MobileStatRow loading={loading} label="Available"      value={availableCount}   icon="check" />
             <MobileStatRow loading={loading} label="Overdue"        value={overdue.length}   icon="alert" tone="danger" />
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "14px", marginBottom: "24px" }}>
-            <DesktopStat loading={loading} label="Total Books"    value={books.length}                              sub="In the library"  dotColor="#4caf82" />
-            <DesktopStat loading={loading} label="Students"       value={students.length}                           sub="Registered"      dotColor="#5a8dee" />
-            <DesktopStat loading={loading} label="Overdue"        value={overdue.length}                            sub="Need follow-up"  dotColor="#e05555" />
-            <DesktopStat loading={loading} label="Available"      value={availableCount}                            sub="Ready to borrow" dotColor="#c8a96e" />
+            <DesktopStat loading={loading} label="Total Books"    value={totalBooks}                              sub="In the library"  dotColor="var(--success)" />
+            <DesktopStat loading={loading} label="Students"       value={students.length}                           sub="Registered"      dotColor="var(--info)" />
+            <DesktopStat loading={loading} label="Overdue"        value={overdue.length}                            sub="Need follow-up"  dotColor="var(--danger)" />
+            <DesktopStat loading={loading} label="Available"      value={availableCount}                            sub="Ready to borrow" dotColor="var(--accent)" />
           </div>
         )}
 
@@ -181,7 +186,7 @@ export default function DashboardPage() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>Recent Books</div>
             {!loading && books.length > 0 && (
-              <span style={{ fontSize: "12px", color: "var(--text-dim)" }}>{books.length} shown</span>
+              <span style={{ fontSize: "12px", color: "var(--text-dim)" }}>{Math.min(books.length, 5)} shown</span>
             )}
           </div>
 
@@ -205,11 +210,11 @@ export default function DashboardPage() {
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div style={{ color: "var(--text)", fontSize: "14px", fontWeight: 500, fontStyle: "italic", fontFamily: "serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{book.title}</div>
                       <div style={{ color: "var(--text-muted)", fontSize: "12px", marginTop: "2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {book.author?.name || book.author || "—"}
+                        {authorNames(book)}
                       </div>
                     </div>
-                    <span style={{ padding: "3px 9px", borderRadius: "20px", fontSize: "10px", fontWeight: 600, background: book.isBorrowed ? "rgba(90,141,238,0.12)" : "rgba(76,175,130,0.12)", color: book.isBorrowed ? "#5a8dee" : "#4caf82", letterSpacing: "0.5px", textTransform: "uppercase", flexShrink: 0 }}>
-                      {book.isBorrowed ? "Out" : "In"}
+                    <span style={{ padding: "3px 9px", borderRadius: "20px", fontSize: "10px", fontWeight: 600, background: isBorrowed(book) ? "color-mix(in srgb, var(--info) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)", color: isBorrowed(book) ? "var(--info)" : "var(--success)", letterSpacing: "0.5px", textTransform: "uppercase", flexShrink: 0 }}>
+                      {isBorrowed(book) ? "Out" : "In"}
                     </span>
                   </div>
                 ))}
@@ -231,11 +236,11 @@ export default function DashboardPage() {
                   ) : books.slice(0, 5).map((book: any) => (
                     <tr key={book._id} className="table-row">
                       <td style={{ padding: "13px 12px", color: "var(--text)", fontWeight: 500, borderBottom: "1px solid var(--hover-bg)" }}>{book.title}</td>
-                      <td style={{ padding: "13px 12px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.author?.name || book.author || "—"}</td>
+                      <td style={{ padding: "13px 12px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{authorNames(book)}</td>
                       <td style={{ padding: "13px 12px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.isbn || "—"}</td>
                       <td style={{ padding: "13px 12px", borderBottom: "1px solid var(--hover-bg)" }}>
-                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: book.isBorrowed ? "rgba(90,141,238,0.12)" : "rgba(76,175,130,0.12)", color: book.isBorrowed ? "#5a8dee" : "#4caf82" }}>
-                          {book.isBorrowed ? "Borrowed" : "Available"}
+                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: isBorrowed(book) ? "color-mix(in srgb, var(--info) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)", color: isBorrowed(book) ? "var(--info)" : "var(--success)" }}>
+                          {isBorrowed(book) ? "Borrowed" : "Available"}
                         </span>
                       </td>
                     </tr>
@@ -251,7 +256,7 @@ export default function DashboardPage() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>Overdue Books</div>
             {!loading && (
-              <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: overdue.length > 0 ? "rgba(224,85,85,0.12)" : "rgba(76,175,130,0.12)", color: overdue.length > 0 ? "#e05555" : "#4caf82" }}>
+              <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: overdue.length > 0 ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)", color: overdue.length > 0 ? "var(--danger)" : "var(--success)" }}>
                 {overdue.length} overdue
               </span>
             )}
@@ -280,7 +285,7 @@ export default function DashboardPage() {
                         {book.borrowedBy?.name || "—"}
                       </div>
                     </div>
-                    <span style={{ color: "#e05555", fontSize: "11px", fontWeight: 600, flexShrink: 0 }}>
+                    <span style={{ color: "var(--danger)", fontSize: "11px", fontWeight: 600, flexShrink: 0 }}>
                       {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "—"}
                     </span>
                   </div>
@@ -305,10 +310,10 @@ export default function DashboardPage() {
                       <td style={{ padding: "13px 12px", color: "var(--text)", fontWeight: 500, borderBottom: "1px solid var(--hover-bg)" }}>{book.title}</td>
                       <td style={{ padding: "13px 12px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.borrowedBy?.name || "—"}</td>
                       <td style={{ padding: "13px 12px", borderBottom: "1px solid var(--hover-bg)" }}>
-                        <span style={{ color: "#e05555", fontSize: "12px" }}>{book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "—"}</span>
+                        <span style={{ color: "var(--danger)", fontSize: "12px" }}>{book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "—"}</span>
                       </td>
                       <td style={{ padding: "13px 12px", borderBottom: "1px solid var(--hover-bg)" }}>
-                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: "rgba(224,85,85,0.12)", color: "#e05555" }}>Overdue</span>
+                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)" }}>Overdue</span>
                       </td>
                     </tr>
                   ))}

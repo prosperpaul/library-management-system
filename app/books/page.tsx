@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Topbar from "@/components/layout/Topbar";
 import { api } from "@/lib/api";
+import { isBorrowed, authorNames } from "@/lib/books";
 import { useAuth } from "@/context/AuthContext";
 import Toast from "@/components/ui/Toast";
 import ConfirmModal from "@/components/ui/ConfirmModal";
@@ -44,7 +45,7 @@ function SearchSelect({ options, value, onChange, placeholder, loading: optLoadi
             <div style={{ padding: "12px", color: "var(--text-dim)", fontSize: "13px", textAlign: "center" }}>No results</div>
           ) : filtered.map((o) => (
             <div key={o.id} onMouseDown={() => { onChange(o.id); setOpen(false); setSearch(""); }}
-              style={{ padding: "10px 14px", color: o.id === value ? "#c8a96e" : "var(--text)", cursor: "pointer", fontSize: "14px", borderBottom: "1px solid var(--hover-bg)", background: o.id === value ? "rgba(200,169,110,0.08)" : "transparent", transition: "background 0.1s" }}
+              style={{ padding: "10px 14px", color: o.id === value ? "var(--accent)" : "var(--text)", cursor: "pointer", fontSize: "14px", borderBottom: "1px solid var(--hover-bg)", background: o.id === value ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent", transition: "background 0.1s" }}
               onMouseEnter={e => { if (o.id !== value) (e.currentTarget as HTMLDivElement).style.background = "var(--hover-bg)"; }}
               onMouseLeave={e => { if (o.id !== value) (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}
             >
@@ -154,11 +155,12 @@ export default function BooksPage() {
   const handleAdd = async () => {
     setFormError("");
     if (!form.title.trim()) { setFormError("Title is required."); return; }
+    if (!form.isbn.trim())  { setFormError("ISBN is required."); return; }
     if (!form.author)       { setFormError("Please select an author."); return; }
     setSubmitting(true);
     try {
       await api.post("/books", {
-        title: form.title, isbn: form.isbn, author: form.author,
+        title: form.title.trim(), isbn: form.isbn.trim(), authors: [form.author],
         publishedYear: form.publishedYear ? Number(form.publishedYear) : undefined,
       });
       setShowModal(false);
@@ -192,8 +194,8 @@ export default function BooksPage() {
   };
 
   const visibleBooks = books.filter((b: any) => {
-    if (filter === "available") return !b.isBorrowed;
-    if (filter === "borrowed")  return !!b.isBorrowed;
+    if (filter === "available") return !isBorrowed(b);
+    if (filter === "borrowed")  return isBorrowed(b);
     return true;
   });
 
@@ -261,9 +263,9 @@ export default function BooksPage() {
                     fontSize: "12.5px",
                     fontWeight: 600,
                     whiteSpace: "nowrap",
-                    background: active ? "#c8a96e" : "var(--surface2)",
+                    background: active ? "var(--accent)" : "var(--surface2)",
                     color: active ? "var(--bg)" : "var(--text-muted)",
-                    border: active ? "1px solid #c8a96e" : "1px solid var(--border)",
+                    border: active ? "1px solid var(--accent)" : "1px solid var(--border)",
                     cursor: "pointer",
                     fontFamily: "inherit",
                     transition: "all 0.15s",
@@ -335,15 +337,15 @@ export default function BooksPage() {
                           padding: "2px 8px", borderRadius: "4px",
                           fontSize: "9px", fontWeight: 700, letterSpacing: "1px",
                           flexShrink: 0, textTransform: "uppercase",
-                          background: book.isBorrowed ? "rgba(186, 199, 242, 0.1)" : "rgba(200, 169, 110, 0.12)",
-                          color: book.isBorrowed ? "#bac7f2" : "#c8a96e",
-                          border: `1px solid ${book.isBorrowed ? "rgba(186, 199, 242, 0.2)" : "rgba(200, 169, 110, 0.2)"}`,
+                          background: isBorrowed(book) ? "rgba(186, 199, 242, 0.1)" : "color-mix(in srgb, var(--accent) 12%, transparent)",
+                          color: isBorrowed(book) ? "#bac7f2" : "var(--accent)",
+                          border: `1px solid ${isBorrowed(book) ? "rgba(186, 199, 242, 0.2)" : "color-mix(in srgb, var(--accent) 20%, transparent)"}`,
                         }}>
-                          {book.isBorrowed ? "Out" : "Available"}
+                          {isBorrowed(book) ? "Out" : "Available"}
                         </span>
                       </div>
                       <div style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "6px" }}>
-                        {book.author?.name || book.author || "—"}
+                        {authorNames(book)}
                       </div>
                       {book.isbn && (
                         <div style={{ fontSize: "10px", color: "var(--text-dim)", marginTop: "8px", letterSpacing: "1px", fontFamily: "ui-monospace, monospace" }}>
@@ -407,18 +409,18 @@ export default function BooksPage() {
                   ) : books.map((book: any) => (
                     <tr key={book._id} className="table-row">
                       <td style={{ padding: "13px 14px", color: "var(--text)", fontWeight: 500, borderBottom: "1px solid var(--hover-bg)" }}>{book.title}</td>
-                      <td style={{ padding: "13px 14px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.author?.name || book.author || "—"}</td>
+                      <td style={{ padding: "13px 14px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{authorNames(book)}</td>
                       <td style={{ padding: "13px 14px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.isbn || "—"}</td>
                       <td style={{ padding: "13px 14px", color: "var(--text-muted)", borderBottom: "1px solid var(--hover-bg)" }}>{book.publishedYear || "—"}</td>
                       <td style={{ padding: "13px 14px", borderBottom: "1px solid var(--hover-bg)" }}>
-                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: book.isBorrowed ? "rgba(90,141,238,0.12)" : "rgba(76,175,130,0.12)", color: book.isBorrowed ? "#5a8dee" : "#4caf82" }}>
-                          {book.isBorrowed ? "Borrowed" : "Available"}
+                        <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 600, background: isBorrowed(book) ? "color-mix(in srgb, var(--info) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)", color: isBorrowed(book) ? "var(--info)" : "var(--success)" }}>
+                          {isBorrowed(book) ? "Borrowed" : "Available"}
                         </span>
                       </td>
                       {isAdmin && (
                         <td style={{ padding: "13px 14px", borderBottom: "1px solid var(--hover-bg)" }}>
                           <button className="btn-danger" onClick={() => setConfirmDelete({ id: book._id, title: book.title })}
-                            style={{ background: "none", border: "1px solid rgba(224,85,85,0.25)", color: "#e05555", padding: "4px 12px", borderRadius: "7px", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ background: "none", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--danger)", padding: "4px 12px", borderRadius: "7px", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
                             Delete
                           </button>
                         </td>
@@ -457,7 +459,7 @@ export default function BooksPage() {
             </div>
             <div style={{ padding: "20px 26px" }}>
               {formError && (
-                <div className="anim-slide-down" style={{ background: "rgba(224,85,85,0.1)", border: "1px solid rgba(224,85,85,0.25)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "#f07070", fontSize: "13px" }}>
+                <div className="anim-slide-down" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "var(--danger)", fontSize: "13px" }}>
                   {formError}
                 </div>
               )}
@@ -468,7 +470,7 @@ export default function BooksPage() {
               ].map(({ label, key, placeholder, required, type }) => (
                 <div key={key} style={{ marginBottom: "16px" }}>
                   <label style={{ display: "block", fontSize: "11px", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "7px", fontWeight: 600 }}>
-                    {label} {required && <span style={{ color: "#e05555" }}>*</span>}
+                    {label} {required && <span style={{ color: "var(--danger)" }}>*</span>}
                   </label>
                   <input type={type || "text"} placeholder={placeholder} value={(form as any)[key]}
                     onChange={(e) => setForm(f => ({ ...f, [key]: e.target.value }))} style={inputStyle} />
@@ -476,7 +478,7 @@ export default function BooksPage() {
               ))}
               <div style={{ marginBottom: "16px" }}>
                 <label style={{ display: "block", fontSize: "11px", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "7px", fontWeight: 600 }}>
-                  Author <span style={{ color: "#e05555" }}>*</span>
+                  Author <span style={{ color: "var(--danger)" }}>*</span>
                 </label>
                 <SearchSelect options={authors} value={form.author}
                   onChange={(id) => setForm(f => ({ ...f, author: id }))}
@@ -487,7 +489,7 @@ export default function BooksPage() {
               <button onClick={() => setShowModal(false)} className="btn-secondary"
                 style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "9px 18px", borderRadius: "9px", fontFamily: "inherit", fontSize: "13px", fontWeight: 500 }}>Cancel</button>
               <button onClick={handleAdd} disabled={submitting} className="btn-primary"
-                style={{ background: "#c8a96e", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
+                style={{ background: "var(--accent)", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
                 {submitting ? "Saving..." : "Save Book"}
               </button>
             </div>

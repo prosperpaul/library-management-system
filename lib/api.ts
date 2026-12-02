@@ -8,7 +8,14 @@ const getToken = () => {
 };
 
 async function handleResponse(res: Response) {
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && typeof window !== "undefined" && localStorage.getItem("token")) {
+    // Stored token is expired or was signed by a different server — force a fresh login.
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "/login?expired=1";
+    throw new Error("Your session has expired. Please log in again.");
+  }
   if (!res.ok) {
     throw new Error(data.message || `Request failed with status ${res.status}`);
   }
