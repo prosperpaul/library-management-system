@@ -337,9 +337,9 @@ export default function BooksPage() {
                           padding: "2px 8px", borderRadius: "4px",
                           fontSize: "9px", fontWeight: 700, letterSpacing: "1px",
                           flexShrink: 0, textTransform: "uppercase",
-                          background: isBorrowed(book) ? "color-mix(in srgb, var(--info) 10%, transparent)" : "color-mix(in srgb, var(--accent) 12%, transparent)",
-                          color: isBorrowed(book) ? "var(--info)" : "var(--accent)",
-                          border: `1px solid ${isBorrowed(book) ? "color-mix(in srgb, var(--info) 20%, transparent)" : "color-mix(in srgb, var(--accent) 20%, transparent)"}`,
+                          background: isBorrowed(book) ? "rgba(186, 199, 242, 0.1)" : "color-mix(in srgb, var(--accent) 12%, transparent)",
+                          color: isBorrowed(book) ? "#bac7f2" : "var(--accent)",
+                          border: `1px solid ${isBorrowed(book) ? "rgba(186, 199, 242, 0.2)" : "color-mix(in srgb, var(--accent) 20%, transparent)"}`,
                         }}>
                           {isBorrowed(book) ? "Out" : "Available"}
                         </span>

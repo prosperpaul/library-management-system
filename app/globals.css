@@ -1,72 +1,66 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
 @import "tailwindcss";
 
-/* ─── Dark Theme (default) — slate navy + ocean teal ── */
+/* ─── Dark Theme (default) ──────────────────────────── */
 :root, [data-theme="dark"] {
-  --bg:            #0b1018;
-  --surface:       #111824;
-  --surface2:      #172030;
-  --surface3:      #1e293b;
-  --accent:        #5eb8c9;
-  --accent-fg:     #061219;
-  --accent-hover:  #7ccad8;
-  --accent-dim:    rgba(94, 184, 201, 0.12);
-  --accent-glow:   rgba(94, 184, 201, 0.28);
-  --text:          #e6edf5;
-  --text-muted:    #94a3b8;
-  --text-dim:      #64748b;
-  --text-disabled: #3b475a;
-  --border:        rgba(148, 178, 214, 0.09);
-  --border-hover:  rgba(148, 178, 214, 0.17);
-  --hover-bg:      rgba(148, 178, 214, 0.05);
-  --hover-bg-soft: rgba(148, 178, 214, 0.03);
-  --backdrop:      rgba(3, 7, 14, 0.72);
-  --shadow-lg:     0 24px 64px rgba(0, 0, 0, 0.45);
-  --shadow-md:     0 8px 28px rgba(0, 0, 0, 0.28);
-  --skeleton-1:    #172030;
-  --skeleton-2:    #202c3f;
-  --scrollbar:     rgba(148, 178, 214, 0.12);
-  --scrollbar-hov: rgba(148, 178, 214, 0.22);
-  --success:       #3fb68b;
-  --danger:        #e5646e;
-  --info:          #7b93f5;
+  --bg:            #0f1117;
+  --surface:       #14171f;
+  --surface2:      #1c202c;
+  --surface3:      #242836;
+  --accent:        #c8a96e;
+  --accent-fg:     #0f1117;
+  --accent-hover:  #d4b87c;
+  --accent-dim:    rgba(200, 169, 110, 0.12);
+  --accent-glow:   rgba(200, 169, 110, 0.25);
+  --text:          #f0ece4;
+  --text-muted:    #8a8fa8;
+  --text-dim:      #5a5f78;
+  --text-disabled: #3a3f52;
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-hover:  rgba(255, 255, 255, 0.13);
+  --hover-bg:      rgba(255, 255, 255, 0.038);
+  --hover-bg-soft: rgba(255, 255, 255, 0.022);
+  --backdrop:      rgba(0, 0, 0, 0.72);
+  --shadow-lg:     0 24px 64px rgba(0,0,0,0.4);
+  --shadow-md:     0 8px 28px rgba(0,0,0,0.22);
+  --skeleton-1:    #1c202c;
+  --skeleton-2:    #252b3a;
+  --scrollbar:     rgba(255,255,255,0.08);
+  --scrollbar-hov: rgba(255,255,255,0.16);
+  --success:       #4caf82;
+  --danger:        #e05555;
+  --info:          #5a8dee;
 }
 
-/* ─── Light Theme — cool white + deep teal ──────────── */
+/* ─── Light Theme ───────────────────────────────────── */
 [data-theme="light"] {
-  --bg:            #f1f4f8;
+  --bg:            #f6f0e4;
   --surface:       #ffffff;
-  --surface2:      #f6f8fb;
-  --surface3:      #e8edf4;
-  --accent:        #0e7490;
-  --accent-fg:     #ffffff;
-  --accent-hover:  #155e75;
-  --accent-dim:    rgba(14, 116, 144, 0.09);
-  --accent-glow:   rgba(14, 116, 144, 0.28);
-  --text:          #0f172a;
-  --text-muted:    #475569;
-  --text-dim:      #64748b;
-  --text-disabled: #a3aebd;
-  --border:        rgba(15, 23, 42, 0.09);
-  --border-hover:  rgba(15, 23, 42, 0.18);
-  --hover-bg:      rgba(15, 23, 42, 0.04);
-  --hover-bg-soft: rgba(15, 23, 42, 0.025);
-  --backdrop:      rgba(15, 23, 42, 0.40);
-  --shadow-lg:     0 24px 48px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
-  --shadow-md:     0 10px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --skeleton-1:    #eaeef4;
-  --skeleton-2:    #dde3ec;
-  --scrollbar:     rgba(15, 23, 42, 0.14);
-  --scrollbar-hov: rgba(15, 23, 42, 0.26);
-  --success:       #0f8a5f;
-  --danger:        #d23c4a;
-  --info:          #4054d6;
-}
-
-/* Light mode: give cards a soft lift so they don't blend into the page */
-[data-theme="light"] .stat-card,
-[data-theme="light"] .person-card {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --surface2:      #faf5ec;
+  --surface3:      #f0ead8;
+  --accent:        #c8a96e;
+  --accent-fg:     #1a1d27;
+  --accent-hover:  #b5904a;
+  --accent-dim:    rgba(200, 169, 110, 0.12);
+  --accent-glow:   rgba(200, 169, 110, 0.25);
+  --text:          #1a1d27;
+  --text-muted:    #4a4e60;
+  --text-dim:      #838799;
+  --text-disabled: #b4b8c4;
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-hover:  rgba(0, 0, 0, 0.16);
+  --hover-bg:      rgba(0, 0, 0, 0.035);
+  --hover-bg-soft: rgba(0, 0, 0, 0.02);
+  --backdrop:      rgba(0, 0, 0, 0.35);
+  --shadow-lg:     0 24px 64px rgba(80, 60, 20, 0.12);
+  --shadow-md:     0 8px 28px rgba(80, 60, 20, 0.08);
+  --skeleton-1:    #ede7d9;
+  --skeleton-2:    #dfd8c6;
+  --scrollbar:     rgba(0,0,0,0.12);
+  --scrollbar-hov: rgba(0,0,0,0.24);
+  --success:       #2d9960;
+  --danger:        #d03030;
+  --info:          #3c72e0;
 }
 
 /* ─── Reset ─────────────────────────────────────────── */
