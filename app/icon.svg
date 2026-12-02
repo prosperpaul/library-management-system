@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9bc84"/>
+      <stop offset="1" stop-color="#b8935a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#14171f"/>
+  <!-- open book -->
+  <path d="M32 19c-4.5-3.2-10.5-4.4-18-4v31c7.5-.4 13.5.8 18 4z" fill="url(#g)"/>
+  <path d="M32 19c4.5-3.2 10.5-4.4 18-4v31c-7.5-.4-13.5.8-18 4z" fill="url(#g)" opacity=".82"/>
+  <!-- page lines -->
+  <g stroke="#14171f" stroke-width="1.8" stroke-linecap="round" opacity=".45">
+    <path d="M19 23.5c3.6 0 6.8.7 9.5 2"/>
+    <path d="M19 29.5c3.6 0 6.8.7 9.5 2"/>
+    <path d="M45 23.5c-3.6 0-6.8.7-9.5 2"/>
+    <path d="M45 29.5c-3.6 0-6.8.7-9.5 2"/>
+  </g>
+</svg>
