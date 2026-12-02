@@ -13,7 +13,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
-  const isAuthPage = pathname === "/login" || pathname === "/register" || pathname === "/forgot-password" || pathname === "/logout";
+  const isAuthPage = pathname === "/login" || pathname === "/register" || pathname === "/forgot-password" || pathname === "/reset-password" || pathname === "/logout";
 
   useEffect(() => {
     if (!loading && !token && !isAuthPage) {
@@ -34,8 +34,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const splash = (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", background: "var(--bg)" }}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontFamily: "serif", fontSize: "24px", color: "#c8a96e", marginBottom: "16px" }}>LibraryOS</div>
-        <div style={{ width: "24px", height: "24px", border: "2px solid var(--border-hover)", borderTopColor: "#c8a96e", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto" }} />
+        <div style={{ fontFamily: "serif", fontSize: "24px", color: "var(--accent)", marginBottom: "16px" }}>LibraryOS</div>
+        <div style={{ width: "24px", height: "24px", border: "2px solid var(--border-hover)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto" }} />
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     </div>

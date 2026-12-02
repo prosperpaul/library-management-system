@@ -25,8 +25,8 @@ export default function MenuButton({ open, onClick }: MenuButtonProps) {
           padding: 0;
         }
         .menu-btn:hover {
-          background: rgba(200,169,110,0.08);
-          border-color: rgba(200,169,110,0.25);
+          background: color-mix(in srgb, var(--accent) 8%, transparent);
+          border-color: color-mix(in srgb, var(--accent) 25%, transparent);
         }
         .menu-btn:hover .bar-1 { transform: translateX(3px); }
         .menu-btn:hover .bar-2 { transform: translateX(-3px); }
@@ -43,7 +43,7 @@ export default function MenuButton({ open, onClick }: MenuButtonProps) {
         .bar {
           height: 2px;
           border-radius: 2px;
-          background: #c8a96e;
+          background: var(--accent);
           transform-origin: center;
           transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
                       width 0.35s cubic-bezier(0.23, 1, 0.32, 1),

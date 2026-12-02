@@ -18,10 +18,10 @@ const inputStyle: React.CSSProperties = {
 };
 
 const shiftColors: Record<string, { bg: string; color: string }> = {
-  Morning:   { bg: "rgba(200,169,110,0.12)", color: "#c8a96e" },
-  Afternoon: { bg: "rgba(90,141,238,0.12)",  color: "#5a8dee" },
+  Morning:   { bg: "color-mix(in srgb, var(--accent) 12%, transparent)", color: "var(--accent)" },
+  Afternoon: { bg: "color-mix(in srgb, var(--info) 12%, transparent)",  color: "var(--info)" },
   Evening:   { bg: "rgba(155,89,182,0.12)",  color: "#9b59b6" },
-  Night:     { bg: "rgba(76,175,130,0.12)",  color: "#4caf82" },
+  Night:     { bg: "color-mix(in srgb, var(--success) 12%, transparent)",  color: "var(--success)" },
 };
 
 function TableSkeleton() {
@@ -168,7 +168,7 @@ export default function AttendantsPage() {
                       {isAdmin && (
                         <td style={{ padding: "13px 14px", borderBottom: "1px solid var(--hover-bg)" }}>
                           <button className="btn-danger" onClick={() => setConfirmDelete({ id: a._id, name: a.name })}
-                            style={{ background: "none", border: "1px solid rgba(224,85,85,0.25)", color: "#e05555", padding: "4px 12px", borderRadius: "7px", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ background: "none", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--danger)", padding: "4px 12px", borderRadius: "7px", fontSize: "12px", cursor: "pointer", fontFamily: "inherit" }}>
                             Remove
                           </button>
                         </td>
@@ -203,7 +203,7 @@ export default function AttendantsPage() {
             </div>
             <div style={{ padding: "20px 26px" }}>
               {formError && (
-                <div className="anim-slide-down" style={{ background: "rgba(224,85,85,0.1)", border: "1px solid rgba(224,85,85,0.25)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "#f07070", fontSize: "13px" }}>
+                <div className="anim-slide-down" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "var(--danger)", fontSize: "13px" }}>
                   {formError}
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function AttendantsPage() {
               ].map(({ label, key, placeholder, required, type }) => (
                 <div key={key} style={{ marginBottom: "16px" }}>
                   <label style={{ display: "block", fontSize: "11px", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "7px", fontWeight: 600 }}>
-                    {label} {required && <span style={{ color: "#e05555" }}>*</span>}
+                    {label} {required && <span style={{ color: "var(--danger)" }}>*</span>}
                   </label>
                   <input type={type || "text"} placeholder={placeholder} value={(form as any)[key]}
                     onChange={(e) => setForm(f => ({ ...f, [key]: e.target.value }))} style={inputStyle} />
@@ -233,7 +233,7 @@ export default function AttendantsPage() {
               <button onClick={() => setShowModal(false)} className="btn-secondary"
                 style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "9px 18px", borderRadius: "9px", fontFamily: "inherit", fontSize: "13px", fontWeight: 500 }}>Cancel</button>
               <button onClick={handleAdd} disabled={submitting} className="btn-primary"
-                style={{ background: "#c8a96e", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
+                style={{ background: "var(--accent)", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
                 {submitting ? "Saving..." : "Add Attendant →"}
               </button>
             </div>

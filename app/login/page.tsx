@@ -73,10 +73,10 @@ export default function LoginPage() {
           <div style={{
             display: "inline-flex", alignItems: "center", justifyContent: "center",
             width: "56px", height: "56px", borderRadius: "16px",
-            background: "linear-gradient(135deg, rgba(200,169,110,0.2), rgba(200,169,110,0.06))",
-            border: "1px solid rgba(200,169,110,0.25)", marginBottom: "18px",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 6%, transparent))",
+            border: "1px solid color-mix(in srgb, var(--accent) 25%, transparent)", marginBottom: "18px",
           }}>
-            <svg width="24" height="24" fill="none" stroke="#c8a96e" strokeWidth="1.7" viewBox="0 0 24 24">
+            <svg width="24" height="24" fill="none" stroke="var(--accent)" strokeWidth="1.7" viewBox="0 0 24 24">
               <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
             </svg>
@@ -90,9 +90,9 @@ export default function LoginPage() {
         {/* Error */}
         {error && (
           <div className="anim-slide-down" style={{
-            background: "rgba(224,85,85,0.08)", border: "1px solid rgba(224,85,85,0.2)",
+            background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)",
             borderRadius: "10px", padding: "11px 14px", marginBottom: "20px",
-            color: "#f07070", fontSize: "13px", display: "flex", alignItems: "center", gap: "8px",
+            color: "var(--danger)", fontSize: "13px", display: "flex", alignItems: "center", gap: "8px",
           }}>
             <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -116,7 +116,7 @@ export default function LoginPage() {
         <div style={{ marginBottom: "10px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "7px" }}>
             <label style={{ ...labelStyle, marginBottom: 0 }}>Password</label>
-            <Link href="/forgot-password" style={{ fontSize: "12px", color: "#c8a96e", textDecoration: "none", fontWeight: 500 }}>
+            <Link href="/forgot-password" style={{ fontSize: "12px", color: "var(--accent)", textDecoration: "none", fontWeight: 500 }}>
               Forgot password?
             </Link>
           </div>
@@ -142,7 +142,7 @@ export default function LoginPage() {
           onClick={handleLogin} disabled={loading}
           className="btn-primary"
           style={{
-            width: "100%", padding: "13px", background: "#c8a96e",
+            width: "100%", padding: "13px", background: "var(--accent)",
             color: "var(--bg)", border: "none", borderRadius: "12px",
             fontSize: "15px", fontWeight: 700, cursor: loading ? "not-allowed" : "pointer",
             fontFamily: "inherit", opacity: loading ? 0.7 : 1, transition: "all 0.2s",
@@ -164,17 +164,17 @@ export default function LoginPage() {
           <button style={{
             width: "100%", padding: "13px",
             background: "transparent",
-            color: "#c8a96e", border: "1px solid rgba(200,169,110,0.3)", borderRadius: "12px",
+            color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)", borderRadius: "12px",
             fontSize: "15px", fontWeight: 600, cursor: "pointer",
             fontFamily: "inherit", transition: "all 0.2s",
           }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(200,169,110,0.07)";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(200,169,110,0.5)";
+              (e.currentTarget as HTMLButtonElement).style.background = "color-mix(in srgb, var(--accent) 7%, transparent)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)";
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLButtonElement).style.background = "transparent";
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(200,169,110,0.3)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--accent) 30%, transparent)";
             }}
           >
             Create an account

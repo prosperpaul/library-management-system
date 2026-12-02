@@ -25,13 +25,13 @@ export default function Toast({ message, type, onClose }: ToastProps) {
         right: "20px",
         zIndex: 9999,
         background: isSuccess ? "#14271e" : "#271414",
-        border: `1px solid ${isSuccess ? "rgba(76,175,130,0.4)" : "rgba(224,85,85,0.4)"}`,
+        border: `1px solid ${isSuccess ? "color-mix(in srgb, var(--success) 40%, transparent)" : "color-mix(in srgb, var(--danger) 40%, transparent)"}`,
         borderRadius: "12px",
         padding: "14px 18px",
         display: "flex",
         alignItems: "center",
         gap: "12px",
-        color: isSuccess ? "#4cdf99" : "#f07070",
+        color: isSuccess ? "var(--success)" : "var(--danger)",
         fontSize: "14px",
         fontWeight: 500,
         boxShadow: "0 12px 40px rgba(0,0,0,0.45)",
@@ -42,7 +42,7 @@ export default function Toast({ message, type, onClose }: ToastProps) {
       {/* Icon */}
       <div style={{
         width: "28px", height: "28px", borderRadius: "50%", flexShrink: 0,
-        background: isSuccess ? "rgba(76,175,130,0.15)" : "rgba(224,85,85,0.15)",
+        background: isSuccess ? "color-mix(in srgb, var(--success) 15%, transparent)" : "color-mix(in srgb, var(--danger) 15%, transparent)",
         display: "flex", alignItems: "center", justifyContent: "center",
         fontSize: "14px",
       }}>
@@ -55,7 +55,7 @@ export default function Toast({ message, type, onClose }: ToastProps) {
         onClick={onClose}
         style={{
           background: "none", border: "none", padding: "2px",
-          color: isSuccess ? "rgba(76,175,130,0.6)" : "rgba(224,85,85,0.6)",
+          color: isSuccess ? "color-mix(in srgb, var(--success) 60%, transparent)" : "color-mix(in srgb, var(--danger) 60%, transparent)",
           cursor: "pointer", fontSize: "16px", flexShrink: 0, lineHeight: 1,
         }}
       >

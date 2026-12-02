@@ -43,7 +43,7 @@ export default function DataTable({ columns, data, loading = false, emptyMessage
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
                   <div style={{
                     width: "16px", height: "16px", border: "2px solid var(--border-hover)",
-                    borderTopColor: "#c8a96e", borderRadius: "50%",
+                    borderTopColor: "var(--accent)", borderRadius: "50%",
                     animation: "spin 0.8s linear infinite",
                   }} />
                   Loading...

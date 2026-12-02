@@ -77,10 +77,10 @@ export default function LogoutPage() {
             <div style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center",
               width: "72px", height: "72px", borderRadius: "50%",
-              background: "rgba(224,85,85,0.08)", border: "1px solid rgba(224,85,85,0.18)",
+              background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 18%, transparent)",
               marginBottom: "24px",
             }}>
-              <svg width="32" height="32" fill="none" stroke="#e05555" strokeWidth="1.6" viewBox="0 0 24 24">
+              <svg width="32" height="32" fill="none" stroke="var(--danger)" strokeWidth="1.6" viewBox="0 0 24 24">
                 <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
                 <polyline points="16 17 21 12 16 7"/>
                 <line x1="21" y1="12" x2="9" y2="12"/>
@@ -92,7 +92,7 @@ export default function LogoutPage() {
               Leaving already?
             </div>
             <div style={{ fontSize: "14px", color: "var(--text-dim)", lineHeight: 1.7, marginBottom: "32px" }}>
-              You're about to sign out of your LibraryOS account, <span style={{ color: "#c8a96e", fontWeight: 500 }}>{userName}</span>. You'll need to sign in again next time.
+              You're about to sign out of your LibraryOS account, <span style={{ color: "var(--accent)", fontWeight: 500 }}>{userName}</span>. You'll need to sign in again next time.
             </div>
 
             {/* Buttons */}
@@ -121,18 +121,18 @@ export default function LogoutPage() {
                 onClick={handleLogout}
                 style={{
                   flex: 1, padding: "13px",
-                  background: "rgba(224,85,85,0.12)", color: "#e05555",
-                  border: "1px solid rgba(224,85,85,0.25)", borderRadius: "12px",
+                  background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)",
+                  border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: "12px",
                   fontSize: "14px", fontWeight: 700, cursor: "pointer",
                   fontFamily: "inherit", transition: "all 0.2s",
                 }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "#e05555";
+                  (e.currentTarget as HTMLButtonElement).style.background = "var(--danger)";
                   (e.currentTarget as HTMLButtonElement).style.color = "#fff";
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(224,85,85,0.12)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "#e05555";
+                  (e.currentTarget as HTMLButtonElement).style.background = "color-mix(in srgb, var(--danger) 12%, transparent)";
+                  (e.currentTarget as HTMLButtonElement).style.color = "var(--danger)";
                 }}
               >
                 Sign out
@@ -145,10 +145,10 @@ export default function LogoutPage() {
             <div style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center",
               width: "72px", height: "72px", borderRadius: "50%",
-              background: "rgba(76,175,130,0.1)", border: "1px solid rgba(76,175,130,0.25)",
+              background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
               marginBottom: "24px",
             }}>
-              <svg width="32" height="32" fill="none" stroke="#4caf82" strokeWidth="2.5" viewBox="0 0 24 24">
+              <svg width="32" height="32" fill="none" stroke="var(--success)" strokeWidth="2.5" viewBox="0 0 24 24">
                 <polyline className="logout-check" points="20 6 9 17 4 12"/>
               </svg>
             </div>

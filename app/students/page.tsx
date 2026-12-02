@@ -145,7 +145,7 @@ export default function StudentsPage() {
                       </div>
                     </div>
                     <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                      <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 500, background: "rgba(90,141,238,0.1)", color: "#5a8dee" }}>
+                      <span style={{ padding: "3px 10px", borderRadius: "20px", fontSize: "11px", fontWeight: 500, background: "color-mix(in srgb, var(--info) 10%, transparent)", color: "var(--info)" }}>
                         {s.department || "General"}
                       </span>
                       {s.email && (
@@ -187,7 +187,7 @@ export default function StudentsPage() {
             </div>
             <div style={{ padding: "20px 26px" }}>
               {formError && (
-                <div className="anim-slide-down" style={{ background: "rgba(224,85,85,0.1)", border: "1px solid rgba(224,85,85,0.25)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "#f07070", fontSize: "13px" }}>
+                <div className="anim-slide-down" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", borderRadius: "8px", padding: "10px 14px", marginBottom: "16px", color: "var(--danger)", fontSize: "13px" }}>
                   {formError}
                 </div>
               )}
@@ -199,7 +199,7 @@ export default function StudentsPage() {
               ].map(({ label, key, placeholder, required, type }) => (
                 <div key={key} style={{ marginBottom: "16px" }}>
                   <label style={{ display: "block", fontSize: "11px", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "7px", fontWeight: 600 }}>
-                    {label} {required && <span style={{ color: "#e05555" }}>*</span>}
+                    {label} {required && <span style={{ color: "var(--danger)" }}>*</span>}
                   </label>
                   <input type={type || "text"} placeholder={placeholder} value={(form as any)[key]}
                     onChange={(e) => setForm(f => ({ ...f, [key]: e.target.value }))} style={inputStyle} />
@@ -210,7 +210,7 @@ export default function StudentsPage() {
               <button onClick={() => setShowModal(false)} className="btn-secondary"
                 style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "9px 18px", borderRadius: "9px", fontFamily: "inherit", fontSize: "13px", fontWeight: 500 }}>Cancel</button>
               <button onClick={handleAdd} disabled={submitting} className="btn-primary"
-                style={{ background: "#c8a96e", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
+                style={{ background: "var(--accent)", color: "var(--bg)", padding: "9px 22px", borderRadius: "9px", border: "none", fontFamily: "inherit", fontSize: "13px", fontWeight: 700, opacity: submitting ? 0.7 : 1 }}>
                 {submitting ? "Saving..." : "Register →"}
               </button>
             </div>

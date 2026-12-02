@@ -34,33 +34,39 @@
 
 /* ─── Light Theme ───────────────────────────────────── */
 [data-theme="light"] {
-  --bg:            #f6f0e4;
+  --bg:            #f3f5f9;
   --surface:       #ffffff;
-  --surface2:      #faf5ec;
-  --surface3:      #f0ead8;
-  --accent:        #c8a96e;
-  --accent-fg:     #1a1d27;
-  --accent-hover:  #b5904a;
-  --accent-dim:    rgba(200, 169, 110, 0.12);
-  --accent-glow:   rgba(200, 169, 110, 0.25);
-  --text:          #1a1d27;
-  --text-muted:    #4a4e60;
-  --text-dim:      #838799;
-  --text-disabled: #b4b8c4;
-  --border:        rgba(0, 0, 0, 0.08);
-  --border-hover:  rgba(0, 0, 0, 0.16);
-  --hover-bg:      rgba(0, 0, 0, 0.035);
-  --hover-bg-soft: rgba(0, 0, 0, 0.02);
-  --backdrop:      rgba(0, 0, 0, 0.35);
-  --shadow-lg:     0 24px 64px rgba(80, 60, 20, 0.12);
-  --shadow-md:     0 8px 28px rgba(80, 60, 20, 0.08);
-  --skeleton-1:    #ede7d9;
-  --skeleton-2:    #dfd8c6;
-  --scrollbar:     rgba(0,0,0,0.12);
-  --scrollbar-hov: rgba(0,0,0,0.24);
-  --success:       #2d9960;
-  --danger:        #d03030;
-  --info:          #3c72e0;
+  --surface2:      #f7f8fb;
+  --surface3:      #eceff5;
+  --accent:        #b45309;
+  --accent-fg:     #ffffff;
+  --accent-hover:  #92400e;
+  --accent-dim:    rgba(180, 83, 9, 0.10);
+  --accent-glow:   rgba(180, 83, 9, 0.30);
+  --text:          #111827;
+  --text-muted:    #4b5563;
+  --text-dim:      #6b7280;
+  --text-disabled: #9ca3af;
+  --border:        rgba(15, 23, 42, 0.09);
+  --border-hover:  rgba(15, 23, 42, 0.18);
+  --hover-bg:      rgba(15, 23, 42, 0.04);
+  --hover-bg-soft: rgba(15, 23, 42, 0.025);
+  --backdrop:      rgba(15, 23, 42, 0.40);
+  --shadow-lg:     0 24px 48px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md:     0 10px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --skeleton-1:    #eceff4;
+  --skeleton-2:    #e0e4ec;
+  --scrollbar:     rgba(15, 23, 42, 0.14);
+  --scrollbar-hov: rgba(15, 23, 42, 0.26);
+  --success:       #15803d;
+  --danger:        #dc2626;
+  --info:          #2563eb;
+}
+
+/* Light mode: give cards a soft lift so they don't blend into the page */
+[data-theme="light"] .stat-card,
+[data-theme="light"] .person-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 /* ─── Reset ─────────────────────────────────────────── */
@@ -119,14 +125,14 @@ button:disabled               { cursor: not-allowed !important; }
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: rgba(224,85,85,0.18) !important;
-  border-color: rgba(224,85,85,0.5) !important;
+  background: color-mix(in srgb, var(--danger) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--danger) 50%, transparent) !important;
   color: var(--danger) !important;
 }
 
 .btn-success:hover:not(:disabled) {
-  background: rgba(76,175,130,0.18) !important;
-  border-color: rgba(76,175,130,0.5) !important;
+  background: color-mix(in srgb, var(--success) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--success) 50%, transparent) !important;
   color: var(--success) !important;
 }
 

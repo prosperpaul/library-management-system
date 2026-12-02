@@ -42,17 +42,17 @@ export default function ConfirmModal({
         {/* Icon */}
         <div style={{
           width: "52px", height: "52px", borderRadius: "50%",
-          background: danger ? "rgba(224,85,85,0.1)" : "rgba(200,169,110,0.1)",
-          border: `1px solid ${danger ? "rgba(224,85,85,0.2)" : "rgba(200,169,110,0.2)"}`,
+          background: danger ? "color-mix(in srgb, var(--danger) 10%, transparent)" : "color-mix(in srgb, var(--accent) 10%, transparent)",
+          border: `1px solid ${danger ? "color-mix(in srgb, var(--danger) 20%, transparent)" : "color-mix(in srgb, var(--accent) 20%, transparent)"}`,
           display: "flex", alignItems: "center", justifyContent: "center",
           marginBottom: "20px", fontSize: "22px",
         }}>
           {danger ? (
-            <svg width="22" height="22" fill="none" stroke="#e05555" strokeWidth="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="var(--danger)" strokeWidth="2" viewBox="0 0 24 24">
               <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
             </svg>
           ) : (
-            <svg width="22" height="22" fill="none" stroke="#c8a96e" strokeWidth="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="var(--accent)" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
           )}
@@ -78,18 +78,18 @@ export default function ConfirmModal({
             onClick={onConfirm}
             style={{
               flex: 1, padding: "10px",
-              background: danger ? "rgba(224,85,85,0.15)" : "rgba(200,169,110,0.15)",
-              border: `1px solid ${danger ? "rgba(224,85,85,0.35)" : "rgba(200,169,110,0.35)"}`,
-              color: danger ? "#f07070" : "#c8a96e",
+              background: danger ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "color-mix(in srgb, var(--accent) 15%, transparent)",
+              border: `1px solid ${danger ? "color-mix(in srgb, var(--danger) 35%, transparent)" : "color-mix(in srgb, var(--accent) 35%, transparent)"}`,
+              color: danger ? "var(--danger)" : "var(--accent)",
               borderRadius: "10px", fontFamily: "inherit",
               fontSize: "13px", fontWeight: 600,
               transition: "all 0.15s",
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLButtonElement).style.background = danger ? "rgba(224,85,85,0.25)" : "rgba(200,169,110,0.25)";
+              (e.currentTarget as HTMLButtonElement).style.background = danger ? "color-mix(in srgb, var(--danger) 25%, transparent)" : "color-mix(in srgb, var(--accent) 25%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLButtonElement).style.background = danger ? "rgba(224,85,85,0.15)" : "rgba(200,169,110,0.15)";
+              (e.currentTarget as HTMLButtonElement).style.background = danger ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "color-mix(in srgb, var(--accent) 15%, transparent)";
             }}
           >
             {confirmLabel}

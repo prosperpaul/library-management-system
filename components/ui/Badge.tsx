@@ -1,10 +1,10 @@
 type BadgeVariant = "green" | "red" | "blue" | "amber" | "purple";
 
 const variants: Record<BadgeVariant, { bg: string; color: string }> = {
-  green:  { bg: "rgba(76,175,130,0.15)",  color: "#4caf82" },
-  red:    { bg: "rgba(224,85,85,0.15)",   color: "#e05555" },
-  blue:   { bg: "rgba(90,141,238,0.15)",  color: "#5a8dee" },
-  amber:  { bg: "rgba(200,169,110,0.15)", color: "#c8a96e" },
+  green:  { bg: "color-mix(in srgb, var(--success) 15%, transparent)",  color: "var(--success)" },
+  red:    { bg: "color-mix(in srgb, var(--danger) 15%, transparent)",   color: "var(--danger)" },
+  blue:   { bg: "color-mix(in srgb, var(--info) 15%, transparent)",  color: "var(--info)" },
+  amber:  { bg: "color-mix(in srgb, var(--accent) 15%, transparent)", color: "var(--accent)" },
   purple: { bg: "rgba(155,89,182,0.15)",  color: "#9b59b6" },
 };
 

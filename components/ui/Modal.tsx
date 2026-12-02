@@ -66,7 +66,7 @@ export default function Modal({
             cursor: "pointer", fontFamily: "inherit", fontSize: "13px",
           }}>Cancel</button>
           <button onClick={onSave} disabled={saving} style={{
-            background: saving ? "var(--surface3)" : "#c8a96e",
+            background: saving ? "var(--surface3)" : "var(--accent)",
             color: saving ? "var(--text-dim)" : "var(--bg)",
             padding: "8px 20px", borderRadius: "9px",
             border: "none", cursor: saving ? "not-allowed" : "pointer",

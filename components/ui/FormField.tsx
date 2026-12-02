@@ -16,7 +16,7 @@ export default function FormField({
         display: "block", fontSize: "11px", color: "var(--text-dim)",
         textTransform: "uppercase", letterSpacing: "1px", marginBottom: "6px",
       }}>
-        {label}{required && <span style={{ color: "#e05555", marginLeft: "3px" }}>*</span>}
+        {label}{required && <span style={{ color: "var(--danger)", marginLeft: "3px" }}>*</span>}
       </label>
       <input
         type={type}
@@ -32,7 +32,7 @@ export default function FormField({
           boxSizing: "border-box",
           transition: "border-color 0.15s",
         }}
-        onFocus={(e) => e.target.style.borderColor = "rgba(200,169,110,0.5)"}
+        onFocus={(e) => e.target.style.borderColor = "color-mix(in srgb, var(--accent) 50%, transparent)"}
         onBlur={(e) => e.target.style.borderColor = "var(--border)"}
       />
     </div>

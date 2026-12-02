@@ -72,7 +72,7 @@ export default function MobileBottomNav({ onMenuClick, drawerOpen }: MobileBotto
             <div style={{
               display: "flex", flexDirection: "column", alignItems: "center",
               justifyContent: "center", gap: "3px",
-              color: active ? "#c8a96e" : "var(--text-dim)",
+              color: active ? "var(--accent)" : "var(--text-dim)",
               transform: active ? "scale(1.05)" : "scale(1)",
               transition: "all 0.3s cubic-bezier(0.23, 1, 0.32, 1)",
             }}>
@@ -98,7 +98,7 @@ export default function MobileBottomNav({ onMenuClick, drawerOpen }: MobileBotto
         style={{
           flex: 1, background: "none", border: "none", cursor: "pointer", padding: 0,
           display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "3px",
-          color: drawerOpen ? "#c8a96e" : "var(--text-dim)",
+          color: drawerOpen ? "var(--accent)" : "var(--text-dim)",
           transform: drawerOpen ? "scale(1.05)" : "scale(1)",
           transition: "all 0.3s cubic-bezier(0.23, 1, 0.32, 1)",
         }}

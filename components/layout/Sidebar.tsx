@@ -83,7 +83,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
         display: "flex", alignItems: "flex-start", justifyContent: "space-between",
       }}>
         <div>
-          <div style={{ fontFamily: "serif", fontSize: "20px", color: "#c8a96e", letterSpacing: "0.3px" }}>
+          <div style={{ fontFamily: "serif", fontSize: "20px", color: "var(--accent)", letterSpacing: "0.3px" }}>
             LibraryOS
           </div>
           <div style={{ fontSize: "10px", color: "var(--text-dim)", textTransform: "uppercase", letterSpacing: "2px", marginTop: "3px" }}>
@@ -128,8 +128,8 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
                       padding: "9px 14px", margin: "1px 8px", borderRadius: "9px",
                       fontSize: "13.5px", fontWeight: active ? 500 : 400,
                       position: "relative",
-                      color: active ? "#c8a96e" : "var(--text-muted)",
-                      background: active ? "rgba(200,169,110,0.1)" : "transparent",
+                      color: active ? "var(--accent)" : "var(--text-muted)",
+                      background: active ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "transparent",
                     }}
                   >
                     {active && (
@@ -137,7 +137,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
                         position: "absolute", left: 0, top: "50%",
                         transform: "translateY(-50%)",
                         width: "3px", height: "18px",
-                        background: "#c8a96e", borderRadius: "0 3px 3px 0",
+                        background: "var(--accent)", borderRadius: "0 3px 3px 0",
                       }} />
                     )}
                     <span style={{ opacity: active ? 1 : 0.7 }}>{link.icon}</span>
@@ -158,9 +158,9 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
             display: "inline-flex", alignItems: "center", gap: "5px",
             padding: "3px 10px", borderRadius: "20px", fontSize: "10px",
             fontWeight: 600, letterSpacing: "0.5px",
-            background: user?.role === "admin" ? "rgba(200,169,110,0.1)" : "rgba(90,141,238,0.1)",
-            border: `1px solid ${user?.role === "admin" ? "rgba(200,169,110,0.2)" : "rgba(90,141,238,0.2)"}`,
-            color: user?.role === "admin" ? "#c8a96e" : "#5a8dee",
+            background: user?.role === "admin" ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "color-mix(in srgb, var(--info) 10%, transparent)",
+            border: `1px solid ${user?.role === "admin" ? "color-mix(in srgb, var(--accent) 20%, transparent)" : "color-mix(in srgb, var(--info) 20%, transparent)"}`,
+            color: user?.role === "admin" ? "var(--accent)" : "var(--info)",
             textTransform: "uppercase",
           }}>
           {user?.role === "admin" ? (
@@ -191,7 +191,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
             }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border-hover)";
-              (e.currentTarget as HTMLButtonElement).style.color = "#c8a96e";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--accent)";
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border)";
@@ -222,7 +222,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
           {/* Avatar */}
           <div style={{
             width: "34px", height: "34px", borderRadius: "50%",
-            background: "linear-gradient(135deg, #c8a96e, #9b7a4a)",
+            background: "linear-gradient(135deg, var(--accent), #9b7a4a)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: "13px", fontWeight: 700, color: "var(--bg)", flexShrink: 0,
           }}>
@@ -251,7 +251,7 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
             title="Sign out"
             style={{
               background: "none",
-              border: "1px solid rgba(224,85,85,0.2)",
+              border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)",
               color: "var(--text-dim)",
               cursor: "pointer",
               padding: "5px",
@@ -260,12 +260,12 @@ export default function Sidebar({ onClose }: { onClose?: () => void }) {
               display: "flex", alignItems: "center", justifyContent: "center",
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(224,85,85,0.5)";
-              (e.currentTarget as HTMLButtonElement).style.color = "#e05555";
-              (e.currentTarget as HTMLButtonElement).style.background = "rgba(224,85,85,0.08)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--danger) 50%, transparent)";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--danger)";
+              (e.currentTarget as HTMLButtonElement).style.background = "color-mix(in srgb, var(--danger) 8%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(224,85,85,0.2)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "color-mix(in srgb, var(--danger) 20%, transparent)";
               (e.currentTarget as HTMLButtonElement).style.color = "var(--text-dim)";
               (e.currentTarget as HTMLButtonElement).style.background = "none";
             }}
