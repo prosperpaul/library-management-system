@@ -1,88 +1,91 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import Sidebar from "./Sidebar";
-import MobileBottomNav from "./MobileBottomNav";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import Dialog from "@/components/ui/Dialog";
+import Icon, { type IconName } from "@/components/ui/Icon";
+import Logo from "@/components/ui/Logo";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+import { prefetchAll } from "@/lib/cache";
+import { initials } from "@/lib/cloth";
+
+const PUBLIC = ["/login", "/register", "/forgot-password", "/reset-password", "/logout"];
+
+const NAV: { href: string; label: string; icon: IconName }[] = [
+  { href: "/", label: "Today", icon: "home" },
+  { href: "/books", label: "Books", icon: "books" },
+  { href: "/borrow", label: "Loans", icon: "loans" },
+  { href: "/students", label: "Students", icon: "students" },
+  { href: "/authors", label: "Authors", icon: "authors" },
+  { href: "/attendants", label: "Attendants", icon: "staff" },
+];
+const ON_PHONE = 4; // the rest sit behind "More"
+
+function NavLink({ href, label, icon, onClick }: (typeof NAV)[number] & { onClick?: () => void }) {
+  const active = usePathname() === href;
+  return (
+    <Link href={href} className="nav-link" aria-current={active ? "page" : undefined} onClick={onClick}>
+      <Icon name={icon} />{label}
+    </Link>
+  );
+}
+
+function ThemeButton() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button className="nav-link" onClick={toggleTheme}>
+      <Icon name={theme === "dark" ? "sun" : "moon"} />{theme === "dark" ? "Light mode" : "Dark mode"}
+    </button>
+  );
+}
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const { token, loading } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  const isAuthPage = pathname === "/login" || pathname === "/register" || pathname === "/forgot-password" || pathname === "/reset-password" || pathname === "/logout";
+  const isPublic = PUBLIC.includes(usePathname());
+  const [more, setMore] = useState(false);
 
   useEffect(() => {
-    if (!loading && !token && !isAuthPage) {
-      router.push("/login");
-    }
-  }, [token, loading, isAuthPage, router]);
+    if (!loading && !user && !isPublic) router.replace("/login");
+  }, [user, loading, isPublic, router]);
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  // Load every section in the background so each one opens without a wait.
+  useEffect(() => { if (user && !isPublic) prefetchAll(); }, [user, isPublic]);
 
-  // Close drawer on route change
-  useEffect(() => { setSidebarOpen(false); }, [pathname]);
-
-  const splash = (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", background: "var(--bg)" }}>
-      <div style={{ textAlign: "center" }}>
-        <div style={{ fontFamily: "serif", fontSize: "24px", color: "var(--accent)", marginBottom: "16px" }}>LibraryOS</div>
-        <div style={{ width: "24px", height: "24px", border: "2px solid var(--border-hover)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto" }} />
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    </div>
-  );
-
-  if (loading) return splash;
-
-  if (isAuthPage) return <>{children}</>;
-
-  // Not authenticated on a protected page — render splash while redirect is in flight
-  if (!token) return splash;
+  if (isPublic) return children;
+  if (!user) return <div className="splash"><Logo /></div>;
 
   return (
-    <div style={{ display: "flex", height: "100vh", overflow: "hidden", position: "relative" }}>
+    <div className="shell">
+      <aside className="sidebar">
+        <Logo />
+        <nav aria-label="Main">{NAV.map((n) => <NavLink key={n.href} {...n} />)}</nav>
+        <div className="sidebar-foot">
+          <ThemeButton />
+          <Link href="/logout" className="nav-link"><Icon name="signout" />Sign out</Link>
+          <div className="me">
+            <span className="me-tile">{initials(user.name)}</span>
+            <span className="me-text"><b>{user.name}</b>{user.role === "admin" ? "Administrator" : "Attendant"}</span>
+          </div>
+        </div>
+      </aside>
 
-      {/* Backdrop (mobile drawer) */}
-      {isMobile && sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 40, backdropFilter: "blur(2px)" }}
-        />
-      )}
+      <main className="main">{children}</main>
 
-      {/* Sidebar — persistent on desktop, drawer on mobile */}
-      <div style={{
-        position: isMobile ? "fixed" : "relative",
-        left: isMobile ? (sidebarOpen ? "0" : "-240px") : "0",
-        top: 0, bottom: 0, zIndex: 50,
-        transition: "left 0.3s cubic-bezier(0.23, 1, 0.32, 1)",
-      }}>
-        <Sidebar onClose={() => setSidebarOpen(false)} />
-      </div>
-
-      <main style={{
-        flex: 1, display: "flex", flexDirection: "column",
-        overflow: "hidden", minWidth: 0,
-        paddingBottom: isMobile ? "94px" : 0,
-      }}>
-        {children}
-      </main>
-
-      {/* Mobile floating bottom nav */}
-      {isMobile && (
-        <MobileBottomNav
-          drawerOpen={sidebarOpen}
-          onMenuClick={() => setSidebarOpen(o => !o)}
-        />
+      <nav className="tabbar" aria-label="Main">
+        {NAV.slice(0, ON_PHONE).map((n) => <NavLink key={n.href} {...n} />)}
+        <button className="nav-link" onClick={() => setMore(true)}><Icon name="more" />More</button>
+      </nav>
+      {more && (
+        <Dialog title={user.name} onClose={() => setMore(false)}>
+          <div className="more">
+            {NAV.slice(ON_PHONE).map((n) => <NavLink key={n.href} {...n} onClick={() => setMore(false)} />)}
+            <ThemeButton />
+            <Link href="/logout" className="nav-link" onClick={() => setMore(false)}><Icon name="signout" />Sign out</Link>
+          </div>
+        </Dialog>
       )}
     </div>
   );

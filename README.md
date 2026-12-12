@@ -9,12 +9,12 @@ A full-stack school library management system built with **Next.js 16**, **React
 ### Core Modules
 | Module | Description |
 |---|---|
-| **Books** | Add, search, paginate, and delete books. Linked to authors via searchable dropdown. |
+| **Today** | Every book as a spine on a shelf, with gaps for books on loan, plus totals and the loans due back next. |
+| **Books** | Covers with search by title, author or ISBN, and filters for on shelf, on loan and overdue. |
+| **Loans** | Issue and return books, grouped by overdue, due soon and due later. |
+| **Students** | Register and browse students, with what each one has on loan. |
 | **Authors** | Manage authors with nationality and bio. |
-| **Students** | Register and browse students in a card grid layout. |
-| **Attendants** | Manage library staff with shift assignments (Morning / Afternoon / Evening / Night). |
-| **Borrow** | Issue and return books. Tracks active loans and flags overdue returns. |
-| **Dashboard** | Overview stats — total books, students, active borrows, overdue count, and recent activity. |
+| **Attendants** | Manage library staff and their shifts. |
 
 ### Authentication & Access Control
 - JWT-based authentication (token stored in `localStorage`)
@@ -23,15 +23,16 @@ A full-stack school library management system built with **Next.js 16**, **React
 - Attendants have read-only access (Add/Delete buttons are hidden)
 - Auth state managed via React Context (`AuthContext`)
 
-### UI & UX
-- Dark theme with a warm gold (`#c8a96e`) accent color
-- Skeleton loading states on all tables and card grids
-- Animated entrance transitions on all pages (`fadeUp`, `scaleIn`)
-- Toast notifications for all success and error feedback (auto-dismiss after ~4s)
-- Confirm modal dialog replacing browser `confirm()` on all delete actions
-- Responsive layout — sidebar collapses on mobile, grid adapts with `clamp()` and `auto-fill`
-- Custom focus rings and hover states via global CSS classes
-- Dot-grid background on auth pages
+### Design
+- Bottle green and marigold, with nine book-cloth colours for covers and spines. A title always gets the same colour.
+- Light and dark themes share the same accent colours
+- Sidebar on desktop, tab bar on phones
+- Colours and spacing are CSS variables at the top of `app/globals.css`
+
+### Speed
+- Lists are kept in the browser (`lib/cache.ts`), shown at once, then refreshed in the background
+- Opening the sign-in page wakes the API if its free host has put it to sleep
+- Signing out clears everything that was kept
 
 ---
 
@@ -40,7 +41,7 @@ A full-stack school library management system built with **Next.js 16**, **React
 **Frontend**
 - [Next.js 16](https://nextjs.org/) (App Router)
 - React 19 + TypeScript
-- Inline styles + global CSS (no external UI library)
+- Plain CSS (no external UI library)
 
 **Backend** *(separate repository)*
 - Node.js + Express.js
@@ -54,29 +55,13 @@ A full-stack school library management system built with **Next.js 16**, **React
 
 ```
 library-system-client/
-├── app/
-│   ├── page.tsx              # Dashboard
-│   ├── books/page.tsx        # Books management
-│   ├── authors/page.tsx      # Authors management
-│   ├── students/page.tsx     # Students management
-│   ├── attendants/page.tsx   # Attendants management
-│   ├── borrow/page.tsx       # Borrow & return tracker
-│   ├── login/page.tsx        # Login page
-│   ├── register/page.tsx     # Registration page
-│   ├── forgot-password/      # Password reset page
-│   ├── layout.tsx            # Root layout (AppShell)
-│   └── globals.css           # Global styles, animations, CSS classes
+├── app/                  # One folder per page, plus layout.tsx and globals.css
 ├── components/
-│   ├── layout/
-│   │   ├── Sidebar.tsx       # Navigation sidebar with role badge
-│   │   └── Topbar.tsx        # Page header with Add button and user info
-│   └── ui/
-│       ├── Toast.tsx          # Auto-dismiss toast notifications
-│       └── ConfirmModal.tsx   # Styled confirmation dialog
-├── context/
-│   └── AuthContext.tsx        # Auth state, login/logout, user role
-├── lib/
-│   └── api.ts                 # Typed fetch wrapper (get/post/put/delete)
+│   ├── layout/           # AppShell (sidebar, tab bar) and AuthLayout
+│   ├── library/          # Shelf, covers, loan rows, issue and book dialogs
+│   └── ui/               # Dialogs, fields, icons, page pieces
+├── context/              # Sign-in, theme and toast messages
+├── lib/                  # API client, cache, session, book helpers
 └── .env.local                 # Environment variables (see below)
 ```
 
@@ -105,7 +90,7 @@ pnpm install
 Create a `.env.local` file in the root:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_API_URL=http://localhost:5000
 ```
 
 Replace the URL with your backend's base URL.
@@ -134,6 +119,7 @@ pnpm start
 | `POST` | `/auth/login` | Login and receive JWT |
 | `POST` | `/auth/register` | Create a new account |
 | `POST` | `/auth/forgot-password` | Request password reset |
+| `POST` | `/auth/reset-password` | Set a new password |
 | `GET/POST` | `/books` | List or add books |
 | `DELETE` | `/books/:id` | Delete a book |
 | `GET/POST` | `/authors` | List or add authors |
@@ -141,8 +127,8 @@ pnpm start
 | `GET/POST` | `/students` | List or register students |
 | `GET/POST` | `/attendants` | List or add attendants |
 | `DELETE` | `/attendants/:id` | Remove an attendant |
-| `GET/POST` | `/borrow` | List borrows or issue a new borrow |
-| `PUT` | `/borrow/:id/return` | Mark a book as returned |
+| `POST` | `/books/:id/borrow` | Issue a book |
+| `POST` | `/books/:id/return` | Mark a book as returned |
 
 ---
 

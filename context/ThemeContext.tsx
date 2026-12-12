@@ -1,43 +1,22 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
-interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (t: Theme) => void;
-}
+// The theme lives on <html data-theme>. The script in app/layout.tsx sets it
+// before the first paint, so the page never flashes the wrong one.
+const listeners = new Set<() => void>();
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-const ThemeContext = createContext<ThemeContextType>({} as ThemeContextType);
-
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "dark" || stored === "light") {
-      setThemeState(stored);
-      document.documentElement.setAttribute("data-theme", stored);
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-  }, []);
-
-  const setTheme = (t: Theme) => {
-    setThemeState(t);
-    localStorage.setItem("theme", t);
-    document.documentElement.setAttribute("data-theme", t);
+export function useTheme() {
+  const theme = useSyncExternalStore<Theme>(subscribe, read, () => "light");
+  const toggleTheme = () => {
+    const next = read() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* not remembered */ }
+    listeners.forEach((l) => l());
   };
-
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return { theme, toggleTheme };
 }
-
-export const useTheme = () => useContext(ThemeContext);
