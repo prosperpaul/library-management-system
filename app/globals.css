@@ -125,8 +125,13 @@ button:disabled { cursor: default; opacity: .6; }
 .shelf-head a { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-weight: 600; color: var(--sun); }
 .shelf-head a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .shelf-none { padding: 20px 24px 34px; color: var(--on-brand-2); }
-.shelf-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--on-brand-2) transparent; }
-.shelf { display: flex; align-items: flex-end; gap: 3px; width: max-content; min-width: 100%; padding: 14px 24px 0; border-bottom: 14px solid var(--brand-deep); }
+.shelf { display: flex; align-items: flex-end; gap: 3px; height: 226px; padding: 0 24px; }
+.shelf li { flex: 1 0 0; min-width: 0; animation: rise .18s ease-out; }
+.shelf .spine { width: 100%; }
+.shelf-board { display: flex; align-items: center; justify-content: space-between; min-height: 14px; background: var(--brand-deep); color: var(--on-brand-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.shelf-board button { display: grid; place-items: center; width: 44px; height: 44px; margin: 8px 16px; border-radius: 12px; background: var(--sun); color: var(--on-colour); }
+.shelf-board button:hover { filter: brightness(1.06); }
+.shelf-board button[aria-disabled="true"] { background: none; color: var(--on-brand-2); opacity: .45; cursor: default; filter: none; }
 .spine { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 0; border-radius: 3px 3px 0 0; background: var(--c-bg); color: var(--c-fg); transition: translate .18s ease; }
 .spine span { writing-mode: vertical-rl; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-weight: 600; font-size: 14px; }
 .spine-1 { border-block: 9px solid var(--c-alt); }

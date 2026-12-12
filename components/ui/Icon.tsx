@@ -15,6 +15,7 @@ const PATHS = {
   moon: "M20 14.5A8.5 8.5 0 119.5 4 7 7 0 0020 14.5z",
   signout: "M10 4H4v16h6M15 8l4 4-4 4M19 12H9",
   more: "M4 7h16M4 12h16M4 17h16",
+  back: "M19 12H5M11 6l-6 6 6 6",
   arrow: "M5 12h14M13 6l6 6-6 6",
 } as const;
 

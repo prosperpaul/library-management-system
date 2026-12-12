@@ -9,7 +9,7 @@ A full-stack school library management system built with **Next.js 16**, **React
 ### Core Modules
 | Module | Description |
 |---|---|
-| **Today** | Every book as a spine on a shelf, with gaps for books on loan, plus totals and the loans due back next. |
+| **Today** | Every book as a spine on a shelf, with gaps for books on loan and arrows to move along it, plus totals and the loans due back next. |
 | **Books** | Covers with search by title, author or ISBN, and filters for on shelf, on loan and overdue. |
 | **Loans** | Issue and return books, grouped by overdue, due soon and due later. |
 | **Students** | Register and browse students, with what each one has on loan. |
