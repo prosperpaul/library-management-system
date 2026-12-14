@@ -4,9 +4,10 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import AuthLayout from "@/components/layout/AuthLayout";
+import CodeStep from "@/components/ui/CodeStep";
 import Field from "@/components/ui/Field";
 import PasswordField from "@/components/ui/PasswordField";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, type CodeCheck } from "@/context/AuthContext";
 import { wakeServer } from "@/lib/api";
 
 function ExpiredNotice() {
@@ -21,6 +22,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [check, setCheck] = useState<CodeCheck | null>(null);
 
   useEffect(wakeServer, []);
   useEffect(() => { if (user) router.replace("/"); }, [user, router]);
@@ -29,9 +31,13 @@ export default function LoginPage() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const err = await login(email.trim(), password);
-    if (err) { setError(err); setBusy(false); }
+    const result = await login(email.trim(), password);
+    if (result.error) setError(result.error);
+    if (result.check) setCheck(result.check);
+    if (result.error || result.check) setBusy(false);
   };
+
+  if (check) return <CodeStep check={check} onBack={() => { setCheck(null); setPassword(""); }} />;
 
   return (
     <AuthLayout title="Sign in" footer={<>New here? <Link href="/register">Create an account</Link></>}>

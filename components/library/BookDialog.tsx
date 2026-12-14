@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Dialog from "@/components/ui/Dialog";
+import Icon from "@/components/ui/Icon";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
@@ -49,12 +50,20 @@ export default function BookDialog({ id, onClose }: { id: string; onClose: () =>
           <dl>
             <div><dt>Author</dt><dd>{authorNames(book) || "Not recorded"}</dd></div>
             <div><dt>ISBN</dt><dd>{book.isbn || "Not recorded"}</dd></div>
+            {book.category && <div><dt>Category</dt><dd>{book.category}</dd></div>}
+            {book.audience && <div><dt>Best for</dt><dd>{book.audience}</dd></div>}
             {book.publishedYear && <div><dt>Published</dt><dd>{book.publishedYear}</dd></div>}
             {out && <div><dt>Borrowed by</dt><dd>{book.borrowedBy?.name ?? "Not recorded"}</dd></div>}
             {out && book.returnDate && <div><dt>Due back</dt><dd>{formatDate(book.returnDate)} ({dueText(book).toLowerCase()})</dd></div>}
           </dl>
         </div>
       </div>
+      {book.readUrl && (
+        <a className="read-online" href={book.readUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="read" size={22} />
+          <span><b>Read it online, free</b>A public domain copy from Project Gutenberg. Opens in a new tab.</span>
+        </a>
+      )}
       <div className="dialog-actions">
         {user?.role === "admin" && !out && (
           <button className="btn btn-quiet-danger" onClick={() => setStep("delete")}>Delete book</button>

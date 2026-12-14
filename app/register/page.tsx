@@ -4,10 +4,11 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthLayout from "@/components/layout/AuthLayout";
+import CodeStep from "@/components/ui/CodeStep";
 import Field from "@/components/ui/Field";
 import PasswordField from "@/components/ui/PasswordField";
 import PasswordRules from "@/components/ui/PasswordRules";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, type CodeCheck } from "@/context/AuthContext";
 import { wakeServer } from "@/lib/api";
 import { checkPasswords } from "@/lib/password";
 
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [check, setCheck] = useState<CodeCheck | null>(null);
 
   useEffect(wakeServer, []);
   useEffect(() => { if (user) router.replace("/"); }, [user, router]);
@@ -30,9 +32,13 @@ export default function RegisterPage() {
     if (problem) { setError(problem); return; }
     setBusy(true);
     setError("");
-    const err = await register(name.trim(), email.trim(), password);
-    if (err) { setError(err); setBusy(false); }
+    const result = await register(name.trim(), email.trim(), password);
+    if (result.error) setError(result.error);
+    if (result.check) setCheck(result.check);
+    if (result.error || result.check) setBusy(false);
   };
+
+  if (check) return <CodeStep check={check} onBack={() => router.push("/login")} />;
 
   return (
     <AuthLayout title="Create your account" footer={<>Already have one? <Link href="/login">Sign in</Link></>}>

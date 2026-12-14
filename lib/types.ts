@@ -7,6 +7,9 @@ export interface Book {
   isbn?: string;
   authors?: (Author | string)[];
   publishedYear?: number;
+  category?: string;
+  audience?: string;
+  readUrl?: string;
   status: "IN" | "OUT";
   borrowedBy?: { _id: string; name: string; studentId?: string } | null;
   returnDate?: string | null;

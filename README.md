@@ -10,7 +10,7 @@ A full-stack school library management system built with **Next.js 16**, **React
 | Module | Description |
 |---|---|
 | **Today** | Every book as a spine on a shelf, with gaps for books on loan and arrows to move along it, plus totals and the loans due back next. |
-| **Books** | Covers with search by title, author or ISBN, and filters for on shelf, on loan and overdue. |
+| **Books** | Covers with search by title, author or ISBN, and categories (novels, marriage, school, travel and more), reader ages, and filters for on shelf, on loan and overdue. |
 | **Loans** | Issue and return books, grouped by overdue, due soon and due later. |
 | **Students** | Register and browse students, with what each one has on loan. |
 | **Authors** | Manage authors with nationality and bio. |
@@ -18,6 +18,7 @@ A full-stack school library management system built with **Next.js 16**, **React
 
 ### Authentication & Access Control
 - JWT-based authentication (token stored in `localStorage`)
+- Optional emailed 6-digit sign-in code, with "don't ask again on this device" for 30 days
 - Two roles: **Admin** and **Attendant**
 - Admins can add/delete records across all modules
 - Attendants have read-only access (Add/Delete buttons are hidden)

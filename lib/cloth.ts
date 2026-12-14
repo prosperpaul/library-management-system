@@ -1,6 +1,6 @@
 // Book-cloth colours. A title always gets the same one, so a book is
 // recognisable by colour wherever it appears.
-const CLOTHS = [
+export const CLOTHS = [
   { bg: "#C93E1C", fg: "#FFF1EA", alt: "#FFB08F" },
   { bg: "#FFC021", fg: "#2B1F00", alt: "#F08A00" },
   { bg: "#F6A5C0", fg: "#3D0A1F", alt: "#D93A6E" },
