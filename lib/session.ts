@@ -1,7 +1,10 @@
 // Everything the app keeps in localStorage about the signed-in person.
 import { clearCache } from "@/lib/cache";
 
-export interface User { id: string; name: string; email: string; role: "admin" | "attendant" }
+export type Role = "admin" | "attendant" | "member";
+export const isStaff = (user: User | null | undefined) => user?.role === "admin" || user?.role === "attendant";
+
+export interface User { id: string; name: string; email: string; role: Role }
 export interface Session { token: string; user: User }
 
 const listeners = new Set<() => void>();

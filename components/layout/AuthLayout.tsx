@@ -14,7 +14,7 @@ export default function AuthLayout({ title, intro, children, footer }: {
     <div className="auth">
       <div className="auth-art">
         <Logo />
-        <p className="auth-line">Every book, and who has it.</p>
+        <p className="auth-line">An open library. Join, borrow, read.</p>
         <div className="auth-shelf" aria-hidden="true">
           {SPINES.map(([background, h, width], i) => <i key={i} style={{ background, height: `${h}%`, width }} />)}
         </div>

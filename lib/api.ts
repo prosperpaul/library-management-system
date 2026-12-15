@@ -34,6 +34,7 @@ export const api = {
   get: (endpoint: string) => request("GET", endpoint),
   post: (endpoint: string, body: Record<string, unknown>, auth = true) => request("POST", endpoint, body, auth),
   put: (endpoint: string, body: Record<string, unknown>) => request("PUT", endpoint, body),
+  patch: (endpoint: string, body: Record<string, unknown>) => request("PATCH", endpoint, body),
   delete: (endpoint: string) => request("DELETE", endpoint),
 };
 

@@ -233,6 +233,10 @@ button:disabled { cursor: default; opacity: .6; }
 .dialog-head h2 { font-size: 25px; padding-top: 5px; min-width: 0; overflow-wrap: anywhere; }
 .dialog-head .icon-btn { margin-right: -8px; }
 .dialog-text { color: var(--ink-2); }
+.loan-note { margin: 20px 0 0; color: var(--ink-2); }
+.loan-note + .dialog-actions { margin-top: 12px; }
+.loan-rules { margin: 14px 2px 0; color: var(--ink-2); font-size: .94rem; }
+.input.role-select { width: auto; flex: none; min-width: 150px; min-height: 40px; padding: 6px 10px; font-size: 15px; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 .fields { display: grid; gap: 16px; }
 .field label, .field .label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }

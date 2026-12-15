@@ -41,7 +41,7 @@ export default function RegisterPage() {
   if (check) return <CodeStep check={check} onBack={() => router.push("/login")} />;
 
   return (
-    <AuthLayout title="Create your account" footer={<>Already have one? <Link href="/login">Sign in</Link></>}>
+    <AuthLayout title="Join the library" intro="Free to join. Borrow books off the shelf yourself, and read the classics online." footer={<>Already have one? <Link href="/login">Sign in</Link></>}>
       {error && <p className="notice notice-error" role="alert">{error}</p>}
       <form className="fields" onSubmit={submit}>
         <Field id="name" label="Full name" required autoComplete="name" value={name} onValue={setName} />
@@ -51,7 +51,7 @@ export default function RegisterPage() {
           <PasswordRules password={password} />
         </div>
         <PasswordField id="confirm" label="Repeat password" autoComplete="new-password" value={confirm} onValue={setConfirm} />
-        <button className="btn btn-primary btn-wide" disabled={busy}>{busy ? "Creating…" : "Create account"}</button>
+        <button className="btn btn-primary btn-wide" disabled={busy}>{busy ? "Joining…" : "Join the library"}</button>
       </form>
     </AuthLayout>
   );

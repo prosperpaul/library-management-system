@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { api, errorMessage } from "@/lib/api";
 import { clearSession, getSession, saveSession, subscribeSession, type Session, type User } from "@/lib/session";
 
@@ -36,7 +36,7 @@ async function authenticate(endpoint: string, body: Record<string, unknown>, fal
     if (data.device) localStorage.setItem(DEVICE_KEY, data.device);
     saveSession({
       token: data.token,
-      user: { id: data._id, name: data.name, email: data.email, role: data.role || "attendant" },
+      user: { id: data._id, name: data.name, email: data.email, role: data.role || "member" },
     });
     return {};
   } catch (e) {
@@ -58,6 +58,19 @@ const resendCode = (challenge: string) =>
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const session = useSyncExternalStore<Session | null | undefined>(subscribeSession, getSession, () => undefined);
+
+  // The admin may have changed this person's role since they signed in.
+  const token = session?.token;
+  useEffect(() => {
+    if (!token) return;
+    api.get("/auth/me").then((me) => {
+      const now = getSession();
+      if (!now || now.token !== token) return;
+      if (me.role !== now.user.role || me.name !== now.user.name) {
+        saveSession({ token, user: { ...now.user, name: me.name, role: me.role } });
+      }
+    }).catch(() => { /* offline or asleep: keep the saved copy */ });
+  }, [token]);
 
   const value = useMemo(() => ({
     user: session?.user ?? null,

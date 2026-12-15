@@ -2,10 +2,13 @@
 // copy and refresh in the background, so moving around never waits on the server.
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { api, errorMessage } from "@/lib/api";
-import type { Attendant, Author, Book, Student } from "@/lib/types";
+import type { Account, Attendant, Author, Book, MyLoans, Student } from "@/lib/types";
 
-interface Resources { books: Book[]; students: Student[]; authors: Author[]; attendants: Attendant[] }
-type Key = keyof Resources;
+interface Resources {
+  books: Book[]; students: Student[]; authors: Author[]; attendants: Attendant[];
+  mine: MyLoans; users: Account[];
+}
+export type Key = keyof Resources;
 interface Entry { data?: unknown; error?: string; at: number }
 
 const PREFIX = "lib-cache:";
@@ -31,6 +34,8 @@ const loaders: { [K in Key]: () => Promise<Resources[K]> } = {
   students: () => api.get("/students"),
   authors: () => api.get("/authors"),
   attendants: () => api.get("/attendants"),
+  mine: () => api.get("/books/mine"),
+  users: () => api.get("/users"),
 };
 
 function getEntry(key: Key): Entry {
@@ -78,8 +83,9 @@ export function mutate<K extends Key>(key: K, change: (data: Resources[K]) => Re
   return refresh(key);
 }
 
-export function prefetchAll() {
-  (Object.keys(loaders) as Key[]).forEach((key) => {
+/** Start loading the given sections, so each one opens without a wait. */
+export function prefetch(keys: Key[]) {
+  keys.forEach((key) => {
     if (Date.now() - getEntry(key).at > FRESH_MS) refresh(key);
   });
 }

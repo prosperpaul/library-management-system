@@ -1,4 +1,4 @@
-import { bookState, dueText } from "@/lib/books";
+import { bookState, dueText, formatDate } from "@/lib/books";
 import type { Book } from "@/lib/types";
 
 /** One loan, led by its due date set like the stamp in the back of a book. */
@@ -14,7 +14,9 @@ export default function LoanRow({ book, onOpen, onReturn, busy }: {
       </span>
       <button className="loan-main" onClick={onOpen}>
         <strong>{book.title}</strong>
-        <span>{book.borrowedBy?.name ?? "Borrower not recorded"}{book.borrowedBy?.studentId && `, ${book.borrowedBy.studentId}`}</span>
+        {book.mine
+          ? <span>{book.returnDate ? `Due back ${formatDate(book.returnDate)}` : "On loan to you"}</span>
+          : <span>{book.borrowedBy?.name ?? "Borrower not recorded"}{book.borrowedBy?.studentId && `, ${book.borrowedBy.studentId}`}</span>}
       </button>
       <span className={`loan-due loan-due-${bookState(book)}`}>{dueText(book)}</span>
       <button className="btn btn-small" disabled={busy} onClick={onReturn} aria-label={`Return ${book.title}`}>

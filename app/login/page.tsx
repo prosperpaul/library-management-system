@@ -40,7 +40,7 @@ export default function LoginPage() {
   if (check) return <CodeStep check={check} onBack={() => { setCheck(null); setPassword(""); }} />;
 
   return (
-    <AuthLayout title="Sign in" footer={<>New here? <Link href="/register">Create an account</Link></>}>
+    <AuthLayout title="Sign in" footer={<>New here? <Link href="/register">Join the library</Link>, it is free</>}>
       <Suspense><ExpiredNotice /></Suspense>
       {error && <p className="notice notice-error" role="alert">{error}</p>}
       <form className="fields" onSubmit={submit}>

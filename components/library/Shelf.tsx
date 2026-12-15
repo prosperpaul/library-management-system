@@ -28,7 +28,7 @@ function Spine({ book, onPick }: { book: Book; onPick: (b: Book) => void }) {
   const style = {
     "--c-bg": bg, "--c-fg": fg, "--c-alt": alt, height: `${168 + (h % 5) * 11}px`,
   } as CSSProperties;
-  const note = state === "in" ? authorNames(book) : `${book.borrowedBy?.name ?? "On loan"}, ${dueText(book).toLowerCase()}`;
+  const note = state === "in" ? authorNames(book) : `${book.mine ? "Yours" : book.borrowedBy?.name ?? "On loan"}, ${dueText(book).toLowerCase()}`;
   return (
     <button className={`spine ${state === "in" ? `spine-${(h >>> 8) % 3}` : "spine-gap"} ${state === "late" ? "spine-late" : ""}`}
       style={style} onClick={() => onPick(book)} title={`${book.title}. ${note}`}>

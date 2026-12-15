@@ -15,13 +15,19 @@ A full-stack school library management system built with **Next.js 16**, **React
 | **Students** | Register and browse students, with what each one has on loan. |
 | **Authors** | Manage authors with nationality and bio. |
 | **Attendants** | Manage library staff and their shifts. |
+| **Accounts** | Admin only: everyone who has joined, and their role. Make a member staff here. |
+
+### Open library
+- Anyone can join from **Join the library**. They become a **member** with a library card number.
+- Members borrow books off the shelf themselves and return them from **Today**: up to 3 books, 14 days each, and no new loans while one is overdue (limits set on the backend).
+- Members see whether a book is out and when it is due back, never who has it.
 
 ### Authentication & Access Control
 - JWT-based authentication (token stored in `localStorage`)
 - Optional emailed 6-digit sign-in code, with "don't ask again on this device" for 30 days
-- Two roles: **Admin** and **Attendant**
-- Admins can add/delete records across all modules
-- Attendants have read-only access (Add/Delete buttons are hidden)
+- Three roles: **Admin**, **Attendant** (staff) and **Member**
+- Members see Today, Books and Authors only; staff pages send them back to Today
+- The app re-checks the role with `GET /auth/me`, so a role change shows without signing out
 - Auth state managed via React Context (`AuthContext`)
 
 ### Design
@@ -118,7 +124,8 @@ pnpm start
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/auth/login` | Login and receive JWT |
-| `POST` | `/auth/register` | Create a new account |
+| `POST` | `/auth/register` | Join as a member |
+| `GET` | `/auth/me` | Current account and role |
 | `POST` | `/auth/forgot-password` | Request password reset |
 | `POST` | `/auth/reset-password` | Set a new password |
 | `GET/POST` | `/books` | List or add books |
@@ -130,18 +137,25 @@ pnpm start
 | `DELETE` | `/attendants/:id` | Remove an attendant |
 | `POST` | `/books/:id/borrow` | Issue a book |
 | `POST` | `/books/:id/return` | Mark a book as returned |
+| `GET` | `/books/mine` | A member's loans and the limits |
+| `POST` | `/books/:id/borrow-self` | A member borrows a book |
+| `POST` | `/books/:id/return-self` | A member returns their book |
+| `GET` | `/users` | Admin: all accounts |
+| `PATCH` | `/users/:id/role` | Admin: change a role |
 
 ---
 
 ## Roles & Permissions
 
-| Action | Admin | Attendant |
-|---|:---:|:---:|
-| View all records | ✅ | ✅ |
-| Add books / authors / students / attendants | ✅ | ❌ |
-| Delete books / authors / attendants | ✅ | ❌ |
-| Issue borrow | ✅ | ✅ |
-| Mark book returned | ✅ | ✅ |
+| Action | Admin | Attendant | Member |
+|---|:---:|:---:|:---:|
+| Browse books and authors, read online | ✅ | ✅ | ✅ |
+| Borrow and return books for themselves | ✅ | ✅ | ✅ (with limits) |
+| See who has a book, students, attendants | ✅ | ✅ | ❌ |
+| Issue a book to anyone, mark returned | ✅ | ✅ | ❌ |
+| Add books / students / attendants | ✅ | ❌ | ❌ |
+| Delete books / authors / attendants | ✅ | ❌ | ❌ |
+| Change account roles | ✅ | ❌ | ❌ |
 
 ---
 
